@@ -1,63 +1,97 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101522"><title>PHONE HUB — каталог смартфонов</title>
+ <!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhoneHub — каталог телефонов</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f4f6ff;font:16px/1.5 system-ui,Arial}header{position:sticky;top:0;background:#10182bed;border-bottom:1px solid #2b3852;padding:13px 5%;display:flex;justify-content:space-between;align-items:center;z-index:2}.logo{font-size:21px;font-weight:900;letter-spacing:1px}.logo span{color:#62e2c3}button,select,input{font:inherit;color:inherit}button{background:#202e4a;border:1px solid #354665;border-radius:11px;padding:10px 14px;cursor:pointer;font-weight:650}button:hover{border-color:#8aa6ff}button.primary{background:#718bff;border:0;color:white}main{max-width:1100px;margin:auto;padding:25px 18px 55px}.hero{padding:30px 0;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center}.eyebrow{color:#62e2c3;font-weight:800;letter-spacing:2px;font-size:12px}h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:10px 0}h2{margin:0 0 7px;font-size:27px}.muted{color:#aab6cc}.hero p{color:#aab6cc;font-size:17px}.art{height:220px;border-radius:25px;background:linear-gradient(140deg,#273d68,#121a2e);display:grid;place-items:center;font-size:100px;border:1px solid #354665}.section{margin-top:32px}.brands,.models{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.brand,.model{background:#151f34;border:1px solid #2b3852;border-radius:16px;padding:15px}.brand{text-align:left;min-height:80px}.brand strong{display:block;font-size:17px}.brand small{color:#aab6cc}.brand.active{border-color:#8aa6ff;background:#25375d}.toolbar{display:flex;gap:9px;margin:14px 0;flex-wrap:wrap}input,select{background:#0d1527;border:1px solid #354665;border-radius:10px;padding:11px;min-width:0}input{flex:1;min-width:190px}.model{background:linear-gradient(150deg,#1b2945,#121b2e)}.model .emoji{font-size:32px}.model h3{margin:3px 0}.model p{color:#aab6cc;font-size:14px;min-height:62px}.tag{display:inline-block;background:#283a5b;color:#d4e0ff;border-radius:20px;padding:4px 8px;font-size:11px;margin:2px}.model button{width:100%;margin-top:10px}.hidden{display:none!important}.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:20px 0}.slot{background:#151f34;border:1px dashed #536789;border-radius:15px;padding:15px}.slot select{width:100%;margin-top:8px}.result{margin-top:18px}.panel{background:#151f34;border:1px solid #2b3852;border-radius:17px;padding:17px;overflow:auto}.compare-table{border-collapse:collapse;width:100%;font-size:14px}.compare-table th,.compare-table td{padding:11px 8px;text-align:left;border-bottom:1px solid #2b3852}.compare-table th{color:#aab6cc}.note{font-size:13px;color:#aab6cc}footer{text-align:center;color:#aab6cc;border-top:1px solid #2b3852;padding:22px}@media(max-width:680px){.hero{grid-template-columns:1fr}.art{height:150px}.compare-grid{grid-template-columns:1fr}header{gap:8px;flex-wrap:wrap}}
-</style></head><body>
-<header><div class="logo">PHONE<span>HUB</span></div><div><button onclick="showPage('home')">Каталог</button> <button onclick="showPage('compare')">⚖️ Сравнение</button></div></header>
+:root{--bg:#0b1020;--panel:#151d33;--panel2:#1d2944;--text:#f4f7ff;--muted:#aab6d0;--accent:#79a7ff;--line:#2b3959}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#18284a,#0b1020 55%);color:var(--text);font:16px/1.5 Arial,sans-serif}
+header{padding:34px 18px 22px;text-align:center}h1{font-size:clamp(30px,5vw,48px);margin:0 0 8px}header p{color:var(--muted);margin:0}
+nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 15px 20px}
+button,select,input{font:inherit}button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 15px;border-radius:12px;cursor:pointer}button:hover,.active{border-color:var(--accent);background:#263b63}
+main{max-width:1100px;margin:auto;padding:0 16px 50px}.section{display:none}.section.show{display:block}
+h2{margin:18px 0 12px}.muted{color:var(--muted)}.brands,.cards,.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.brand,.phone,.result{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.brand{text-align:left;font-weight:bold;font-size:18px}.brand small{display:block;color:var(--muted);font-weight:normal;font-size:13px;margin-top:5px}
+.phone h3,.result h3{margin:0 0 7px}.tag{display:inline-block;color:#c9d9ff;background:#263b63;border-radius:20px;padding:3px 9px;font-size:12px;margin:4px 3px 4px 0}
+.spec{color:var(--muted);font-size:14px;margin:9px 0}.phone p,.result p{margin:8px 0}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0e1629;color:var(--text);margin:6px 0 12px}
+label{display:block;color:var(--muted);font-size:14px;margin-top:12px}.recommend{max-width:650px;background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:16px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>PhoneHub</h1><p>Каталог смартфонов, сравнение и подбор телефона под твои задачи</p></header>
+<nav>
+<button class="active" onclick="show('catalog',this)">Каталог</button>
+<button onclick="show('recommend',this)">Подобрать телефон</button>
+<button onclick="show('compare',this)">Сравнить</button>
+</nav>
 <main>
-<section id="homePage"><div class="hero"><div><div class="eyebrow">ТВОЙ ГИД ПО СМАРТФОНАМ</div><h1>Найди телефон,<br>который подходит тебе.</h1><p>Изучай популярные бренды, знакомься с линейками смартфонов и сравнивай две модели в одном месте.</p><button class="primary" onclick="document.getElementById('brandsSection').scrollIntoView({behavior:'smooth'})">Выбрать бренд ↓</button></div><div class="art">📱</div></div>
-<section class="section" id="brandsSection"><div class="eyebrow">КАТАЛОГ</div><h2>Выбери бренд</h2><p class="muted">Нажми на производителя, чтобы увидеть популярные модели.</p><div class="brands" id="brands"></div></section>
-<section class="section"><div class="eyebrow">МОДЕЛИ</div><h2 id="modelsTitle">Популярные смартфоны</h2><p class="muted" id="modelsSubtitle">Выбери бренд или найди модель через поиск.</p><div class="toolbar"><input id="search" placeholder="🔎 Поиск телефона или бренда..." oninput="renderModels()"><button onclick="selectBrand('Все')">Показать все</button></div><div class="models" id="models"></div></section></section>
-<section id="comparePage" class="hidden"><div class="eyebrow">ИНСТРУМЕНТ СРАВНЕНИЯ</div><h1>Какой телефон лучше?</h1><p class="muted">Выбери две модели — сайт покажет их особенности рядом.</p><div class="compare-grid"><div class="slot"><b>📱 Первый телефон</b><select id="phoneA"></select></div><div class="slot"><b>📱 Второй телефон</b><select id="phoneB"></select></div></div><button class="primary" onclick="compare()">Сравнить телефоны</button><div id="compareResult" class="result"></div><p class="note">«Лучше» зависит от твоих задач: камера, игры, автономность или цена.</p></section>
-</main><footer>PHONE HUB · Справочник о смартфонах · Сравнение ориентировочное</footer>
+<section id="catalog" class="section show">
+<h2>Выбери бренд</h2><div class="brands" id="brands"></div>
+<h2 id="listTitle">Популярные модели</h2>
+<input id="search" placeholder="Найти модель или бренд..." oninput="renderPhones()">
+<div class="cards" id="phones"></div>
+</section>
+<section id="recommend" class="section">
+<h2>Какой телефон подойдёт под твои задачи?</h2>
+<p class="muted">Выбери главное — сайт предложит несколько вариантов и объяснит, почему они подходят.</p>
+<div class="recommend">
+<label>Для чего в основном нужен телефон?</label>
+<select id="task"><option value="games">Игры и высокая производительность</option><option value="photo">Фото и видео</option><option value="battery">Долгая работа без зарядки</option><option value="everyday">Учёба, соцсети и повседневные задачи</option><option value="balanced">Всего понемногу — универсальный телефон</option></select>
+<label>Какой бюджет рассматриваешь?</label>
+<select id="budget"><option value="any">Неважно / хочу посмотреть разные варианты</option><option value="low">Недорогой</option><option value="mid">Средний класс</option><option value="high">Премиум</option></select>
+<label>Что важнее всего?</label>
+<select id="priority"><option value="performance">Скорость и плавность</option><option value="camera">Камера</option><option value="battery">Батарея</option><option value="value">Хорошее соотношение цены и возможностей</option></select>
+<button onclick="recommend()">Подобрать</button>
+<div id="recommendResults" class="results" style="margin-top:15px"></div>
+</div>
+</section>
+<section id="compare" class="section">
+<h2>Сравнение телефонов</h2>
+<p class="muted">Выбери две модели, чтобы посмотреть основные отличия.</p>
+<label>Первый телефон</label><select id="phoneA"></select>
+<label>Второй телефон</label><select id="phoneB"></select>
+<button onclick="compare()">Сравнить модели</button><div id="comparison" style="margin-top:16px"></div>
+</section>
+</main>
+<footer>Характеристики и оценки здесь ориентировочные. Перед покупкой проверяй точную версию модели, регион и цену.</footer>
 <script>
 const data=[
-["Apple","iPhone 17 Pro Max","Флагман Apple с большим экраном, продвинутыми камерами и высокой производительностью.","Премиум","iOS",5,5,4,2],
-["Apple","iPhone 17 Pro","Компактнее Pro Max, но с флагманскими возможностями и сильной камерой.","Премиум","iOS",5,5,4,2],
-["Apple","iPhone 17","Базовая модель поколения для повседневных задач, фото и видео.","Выше среднего","iOS",4,4,4,2],
-["Apple","iPhone 16","Предыдущее поколение с мощным чипом и универсальными камерами.","Выше среднего","iOS",4,4,4,2],
-["Apple","iPhone 16e","Более доступный iPhone с хорошей производительностью.","Средний/выше среднего","iOS",3,4,4,2],
-["Samsung","Galaxy S25 Ultra","Топовая модель Samsung: большой экран, универсальные камеры и S Pen.","Премиум","Android",5,5,5,3],
-["Samsung","Galaxy S25+","Флагман с большим дисплеем, высокой скоростью и хорошей автономностью.","Премиум","Android",4,5,5,3],
-["Samsung","Galaxy S25","Компактный флагман с мощностью и качественными камерами.","Премиум","Android",4,5,4,3],
-["Samsung","Galaxy Z Fold7","Складной смартфон-книжка с большим внутренним экраном.","Премиум","Android",4,5,4,3],
-["Samsung","Galaxy Z Flip7","Компактный складной смартфон с внешним экраном.","Премиум","Android",4,4,3,3],
-["Samsung","Galaxy A56 5G","Средний класс: большой экран, универсальность и 5G.","Средний","Android",4,3,4,3],
-["Samsung","Galaxy A36 5G","Сбалансированная модель для повседневного использования.","Средний","Android",3,3,4,3],
-["Xiaomi","Xiaomi 15 Ultra","Флагман с особым вниманием к мобильной фотографии и мощности.","Премиум","Android",5,5,4,4],
-["Xiaomi","Xiaomi 15","Компактный флагман с мощным процессором и универсальными камерами.","Премиум","Android",4,5,4,4],
-["Redmi","Redmi Note 14 Pro+ 5G","Средний класс с ярким экраном, быстрой зарядкой и камерой высокого разрешения.","Средний","Android",4,3,4,4],
-["Redmi","Redmi Note 14 Pro 5G","Сбалансирован для фото, видео, общения и игр.","Средний","Android",4,3,4,4],
-["Redmi","Redmi 14C","Доступная модель для базовых задач и просмотра видео.","Бюджетный","Android",2,2,2,4],
-["POCO","POCO F7 Ultra","Производительный смартфон для игр и тяжёлых приложений.","Выше среднего","Android",3,5,4,4],
-["POCO","POCO F7 Pro","Мощная модель с большим экраном, рассчитанная в том числе на игры.","Выше среднего","Android",3,5,5,4],
-["POCO","POCO X7 Pro","Игровой уклон, высокая производительность и большая батарея.","Средний","Android",3,5,5,4],
-["HONOR","HONOR Magic7 Pro","Флагман с мощными камерами, ярким экраном и быстрой работой.","Премиум","Android",5,5,4,4],
-["HONOR","HONOR 400 Pro","Модель высокого среднего класса с хорошей камерой и производительностью.","Выше среднего","Android",4,4,4,4],
-["HONOR","HONOR 400","Смартфон среднего класса для повседневных задач и фото.","Средний","Android",4,3,4,4],
-["vivo","vivo X200 Pro","Флагманская модель с сильными возможностями мобильной фотографии.","Премиум","Android",5,5,4,4],
-["vivo","vivo V50","Смартфон среднего класса с акцентом на портреты и дизайн.","Средний","Android",4,3,4,4],
-["OPPO","OPPO Find X8 Pro","Флагман с универсальными камерами и высокой производительностью.","Премиум","Android",5,5,4,4],
-["OPPO","OPPO Reno13 Pro","Модель с упором на дизайн и портретную съёмку.","Выше среднего","Android",4,3,4,4],
-["Google","Pixel 9 Pro","Чистый Android и сильная вычислительная фотография.","Премиум","Android",5,4,4,4],
-["Google","Pixel 9a","Более доступный Pixel с хорошей камерой и функциями Google.","Средний","Android",4,3,4,4],
-["OnePlus","OnePlus 13","Быстрый флагман с мощным железом и большим экраном.","Премиум","Android",4,5,5,4],
-["Motorola","Motorola Edge 60 Pro","Модель среднего/высокого класса с ярким экраном.","Выше среднего","Android",4,4,4,4],
-["TECNO","TECNO Camon 40 Pro","Доступный смартфон с акцентом на портреты и съёмку.","Средний","Android",4,3,3,4],
-["TECNO","TECNO Pova 7 Pro","Большой экран и акцент на автономность и развлечения.","Средний","Android",3,3,5,4],
-["Infinix","Infinix GT 30 Pro","Игровая модель с высокой частотой обновления экрана.","Средний","Android",3,4,4,4],
-["Infinix","Infinix Note 50 Pro","Смартфон среднего сегмента для повседневных задач.","Средний","Android",3,3,4,4],
-["Huawei","HUAWEI Pura 80 Pro","Флагманская линейка с вниманием к дизайну и фотографии.","Премиум","HarmonyOS / EMUI",5,4,4,4],
-["Sony","Xperia 1 VI","Флагман с функциями для фото, видео и мультимедиа.","Премиум","Android",4,4,4,4]
+["Apple","iPhone 17 Pro Max","Премиальный iPhone с мощным чипом и продвинутыми камерами.","photo","high",9,10,8,"Камеры, видео, производительность"],
+["Apple","iPhone 17","Универсальный iPhone для повседневных задач и фото.","balanced","high",8,9,8,"Удобство и долгие обновления"],
+["Apple","iPhone 16e","Более доступная модель для повседневного использования.","everyday","mid",7,7,8,"Простые задачи и экосистема Apple"],
+["Samsung","Galaxy S25 Ultra","Флагман с универсальными камерами, большим экраном и высокой мощностью.","photo","high",10,10,8,"Фото, видео и работа"],
+["Samsung","Galaxy S25","Компактный флагман для игр, фото и повседневных задач.","balanced","high",9,9,8,"Баланс возможностей"],
+["Samsung","Galaxy A56","Средний класс с хорошим экраном и универсальными возможностями.","everyday","mid",7,7,8,"Учёба и повседневное использование"],
+["vivo","vivo X300","Флагманская линейка с акцентом на камеры и производительность.","photo","high",9,10,8,"Фото и мощная начинка"],
+["vivo","vivo X300 Pro","Продвинутая версия X-серии с упором на возможности камеры.","photo","high",9,10,8,"Съёмка и флагманские функции"],
+["vivo","vivo V60","Модель среднего класса с акцентом на портреты и повседневные задачи.","photo","mid",7,9,8,"Портреты и соцсети"],
+["HONOR","HONOR Magic7 Pro","Флагман с мощной начинкой и универсальными камерами.","balanced","high",9,9,8,"Универсальный премиум"],
+["HONOR","HONOR 400 Pro","Производительный смартфон среднего/верхнего сегмента.","photo","mid",8,9,8,"Фото и повседневные задачи"],
+["Redmi","Redmi Note 14 Pro+","Функциональная модель среднего класса с хорошим экраном.","balanced","mid",7,8,9,"Универсальное использование"],
+["Redmi","Redmi Note 14","Доступный вариант для повседневных задач.","everyday","low",6,7,8,"Учёба и общение"],
+["POCO","POCO F7 Pro","Мощный смартфон, подходящий для требовательных игр.","games","mid",10,7,8,"Игры и скорость"],
+["POCO","POCO X7 Pro","Производительная модель с хорошим балансом цены и мощности.","games","mid",9,7,9,"Игры за разумные деньги"],
+["Xiaomi","Xiaomi 15 Ultra","Флагманская модель с продвинутой камерой и высокой производительностью.","photo","high",9,10,8,"Фото и видео"],
+["Google","Pixel 10 Pro","Телефон с сильной вычислительной фотографией и чистым Android.","photo","high",8,10,8,"Фото и удобная система"],
+["OnePlus","OnePlus 13","Мощный универсальный флагман с быстрым откликом.","games","high",10,8,9,"Игры и многозадачность"],
+["OPPO","OPPO Find X8 Pro","Флагманская модель с упором на камеры и универсальность.","photo","high",9,10,8,"Фото и видео"],
+["Motorola","Edge 60 Pro","Смартфон среднего/верхнего класса для повседневных задач.","balanced","mid",8,8,8,"Универсальный вариант"],
+["TECNO","Camon 40 Pro","Доступная модель с акцентом на фото и повседневные функции.","photo","low",6,8,8,"Фото и соцсети"],
+["Infinix","GT 30 Pro","Игровая модель с акцентом на производительность.","games","mid",9,7,8,"Мобильные игры"]
 ];
-const brands=[["Apple","🍎","iPhone"],["Samsung","📱","Galaxy"],["Xiaomi","⚡","Xiaomi"],["Redmi","🔴","Redmi"],["POCO","🟡","POCO"],["HONOR","✨","HONOR"],["vivo","💠","vivo"],["OPPO","🟢","OPPO"],["Google","🌈","Pixel"],["OnePlus","➕","OnePlus"],["Motorola","🪽","Motorola"],["TECNO","🔵","TECNO"],["Infinix","⚫","Infinix"],["Huawei","🌸","HUAWEI"],["Sony","🎧","Xperia"]];
-let currentBrand="Все";
-function renderBrands(){document.getElementById("brands").innerHTML=brands.map(b=>`<button class="brand ${currentBrand===b[0]?'active':''}" onclick="selectBrand('${b[0]}')"><strong>${b[1]} ${b[0]}</strong><small>${b[2]}</small></button>`).join("")}
-function selectBrand(n){currentBrand=n;renderBrands();renderModels()}
-function renderModels(){let q=document.getElementById("search").value.toLowerCase();let arr=data.filter(d=>(currentBrand==="Все"||d[0]===currentBrand)&&d.slice(0,3).join(" ").toLowerCase().includes(q));document.getElementById("modelsTitle").textContent=currentBrand==="Все"?"Популярные смартфоны":currentBrand+" — популярные модели";document.getElementById("modelsSubtitle").textContent="Найдено моделей: "+arr.length;document.getElementById("models").innerHTML=arr.map(d=>`<article class="model"><div class="emoji">📱</div><small class="muted">${d[0]}</small><h3>${d[1]}</h3><p>${d[2]}</p><span class="tag">${d[3]}</span> <span class="tag">${d[4]}</span><button onclick="chooseForCompare('${d[1]}')">Добавить в сравнение</button></article>`).join("")||"<p class='muted'>Ничего не найдено.</p>"}
-function showPage(p){document.getElementById("homePage").classList.toggle("hidden",p!=="home");document.getElementById("comparePage").classList.toggle("hidden",p!=="compare");if(p==="compare")fillSelects();window.scrollTo({top:0,behavior:"smooth"})}
-function fillSelects(){let opts=data.map(d=>`<option value="${d[1]}">${d[0]} — ${d[1]}</option>`).join("");["phoneA","phoneB"].forEach(id=>{let s=document.getElementById(id),old=s.value;s.innerHTML=opts;if(old)s.value=old});if(document.getElementById("phoneA").value===document.getElementById("phoneB").value)document.getElementById("phoneB").selectedIndex=1}
-function chooseForCompare(n){showPage("compare");fillSelects();let a=document.getElementById("phoneA"),b=document.getElementById("phoneB");if(!a.value||a.value===b.value)a.value=n;else b.value=n;compare()}
-function compare(){let a=data.find(d=>d[1]===document.getElementById("phoneA").value),b=data.find(d=>d[1]===document.getElementById("phoneB").value);let names=["Камеры","Производительность","Автономность","Ценовой сегмент"],rows=names.map((n,i)=>{let x=a[i+5],y=b[i+5],stars=v=>"★".repeat(v)+"☆".repeat(5-v);return `<tr><th>${n}</th><td>${stars(x)}</td><td>${stars(y)}</td></tr>`}).join("");document.getElementById("compareResult").innerHTML=`<div class="panel"><h2>Результат сравнения</h2><table class="compare-table"><tr><th>Характеристика</th><th>${a[1]}</th><th>${b[1]}</th></tr><tr><th>Бренд</th><td>${a[0]}</td><td>${b[0]}</td></tr><tr><th>Система</th><td>${a[4]}</td><td>${b[4]}</td></tr>${rows}</table><p class="note">Оценки условные, для общего ориентирования, а не лабораторные тесты. В строке ценового сегмента 5 звёзд означает более дорогой класс.</p></div>`}
-renderBrands();renderModels();fillSelects();
-</script></body></html>
+const brands=[...new Set(data.map(x=>x[0]))];
+let selectedBrand="Все бренды";
+function show(id,btn){document.querySelectorAll('.section').forEach(x=>x.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+document.getElementById('brands').innerHTML='<button class="brand" onclick="selectBrand(\\'Все бренды\\')">Все бренды<small>Показать все модели</small></button>'+brands.map(b=>`<button class="brand" onclick="selectBrand('${b}')">${b}<small>Посмотреть модели бренда</small></button>`).join('');
+function selectBrand(b){selectedBrand=b;document.getElementById('listTitle').textContent=b==='Все бренды'?'Популярные модели':b+' — модели';renderPhones()}
+function renderPhones(){let q=document.getElementById('search').value.toLowerCase();let arr=data.filter(x=>(selectedBrand==='Все бренды'||x[0]===selectedBrand)&&x[1].toLowerCase().includes(q));document.getElementById('phones').innerHTML=arr.map(x=>`<article class="phone"><h3>${x[1]}</h3><span class="tag">${x[0]}</span><p>${x[2]}</p><div class="spec">Производительность: ${x[5]}/10 · Камера: ${x[6]}/10 · Автономность: ${x[7]}/10</div><span class="tag">${x[8]}</span></article>`).join('')||'<p class="muted">Ничего не найдено.</p>'}
+function recommend(){let task=document.getElementById('task').value,budget=document.getElementById('budget').value,priority=document.getElementById('priority').value;let arr=data.filter(x=>budget==='any'||x[4]===budget);arr=arr.map(x=>({...x,score:(task==='games'?x[5]:task==='photo'?x[6]:task==='battery'?x[7]:task==='everyday'?((x[5]+x[7])/2):((x[5]+x[6]+x[7])/3))+(priority==='performance'?x[5]*.35:priority==='camera'?x[6]*.35:priority==='battery'?x[7]*.35:((x[5]+x[6]+x[7])/3)*.35)})).sort((a,b)=>b.score-a.score).slice(0,3);document.getElementById('recommendResults').innerHTML=arr.map(x=>`<article class="result"><h3>${x[1]}</h3><span class="tag">${x[0]}</span><p>${x[2]}</p><p><b>Почему подходит:</b> ${task==='games'?'высокая оценка производительности — подойдёт для требовательных игр.':task==='photo'?'сильная оценка камеры — хороший кандидат для фото и видео.':task==='battery'?'акцент на автономности — стоит рассмотреть для долгого использования.':task==='everyday'?'подойдёт для обычных ежедневных задач, общения и учёбы.':'сбалансированные характеристики для разных задач.'}</p><div class="spec">Оценки: скорость ${x[5]}/10, камера ${x[6]}/10, автономность ${x[7]}/10.</div></article>`).join('')}
+function fillCompare(){let opts=data.map((x,i)=>`<option value="${i}">${x[0]} ${x[1]}</option>`).join('');document.getElementById('phoneA').innerHTML=opts;document.getElementById('phoneB').innerHTML=opts;document.getElementById('phoneB').selectedIndex=1}
+function compare(){let a=data[+document.getElementById('phoneA').value],b=data[+document.getElementById('phoneB').value];document.getElementById('comparison').innerHTML=`<div class="phone"><h3>${a[1]} и ${b[1]}</h3><p>Производительность: <b>${a[5]}/10</b> против <b>${b[5]}/10</b></p><p>Камера: <b>${a[6]}/10</b> против <b>${b[6]}/10</b></p><p>Автономность: <b>${a[7]}/10</b> против <b>${b[7]}/10</b></p><p class="muted">Условный вывод: ${a[5]+a[6]+a[7]>b[5]+b[6]+b[7]?a[1]:b[1]} набирает больше баллов по этим ориентировочным оценкам. Но лучший выбор зависит от цены и твоих задач.</p></div>`}
+fillCompare();renderPhones();
+</script>
+</body></html>
